@@ -372,7 +372,7 @@ def _apply_fluent(app: QApplication):
         QComboBox::down-arrow {{ image: url(:/down_{SCHEME}.png); width: 10px; height: 10px; }}
         QSpinBox::up-arrow:disabled, QDoubleSpinBox::up-arrow:disabled, QSpinBox::down-arrow:disabled,
         QDoubleSpinBox::down-arrow:disabled {{ image: none; }}
-        QComboBox::drop-down {{ border: none; width: 24px; }}
+        QComboBox::drop-down, QDateEdit::drop-down {{ border: none; width: 24px; background: transparent; }}
         QComboBox QAbstractItemView {{ background: {glass_dense}; border: 1px solid {ctl_stroke};
             selection-background-color: {sel}; selection-color: {UI_TEXT}; outline: 0; padding: 4px; }}
         /* Schaltflächen */

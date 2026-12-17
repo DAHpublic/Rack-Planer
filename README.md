@@ -30,6 +30,11 @@ Projektdateien (`.rack.json`).
 > warnen („Weitere Informationen“ → „Trotzdem ausführen“).
 
 ## Funktionen
+- **Farbschema** (Ansicht → Farbschema): Fluent-Design im Stil von Windows 11 mit „Liquid
+  Glass“ für Leisten, Menüs und Dialoge – hell oder dunkel wie das System oder fest gewählt –
+  oder **Klassisch** (das bisherige dunkle Farbschema mit Orange). Die Desktop-Version merkt sich
+  die Wahl in `%APPDATA%\DAHpublic\Rack-Planer.ini` und startet dafür kurz neu; die Webversion
+  merkt sie sich im Browser.
 - Schrankhöhe in HE einstellen (Schnellwahl 6/9/12/15/22/42/47 HE)
 - Einbautiefe des Schranks (Standard 800 mm, Schnellwahl 45/60/80/100/120 cm) und Tiefe jedes Geräts;
   alle Vorlagen mit realen Tiefen (Synology laut Datenblatt, sonst typische Werte, als „ca.“ markiert)

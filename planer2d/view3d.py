@@ -803,7 +803,7 @@ class RackView3D(QWidget):
              " border: 1px solid rgba(255,255,255,30); border-top-color: rgba(255,255,255,60);"
              " border-radius: 14px; }"
              "#view3dbar QToolButton { color: #ffffff; background: transparent; border: none;"
-             " padding: 6px 10px; border-radius: 6px; }"
+             " padding: 4px 8px; border-radius: 6px; }"
              if FLUENT else
              "#view3dbar { background: rgba(30,30,30,170); border-radius: 6px; }"
              "#view3dbar QToolButton { color: #ececec; background: transparent; border: none;"

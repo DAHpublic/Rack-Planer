@@ -46,4 +46,5 @@ Lizenztexte stehen in `web/app/LIZENZEN.txt` und liegen dem ZIP bei:
 | **DejaVu Sans** | Schrift für Zeichnung und Export | Bitstream-Vera-Lizenz (DejaVu-Änderungen gemeinfrei) | https://dejavu-fonts.github.io/ |
 | **jsPDF** 4.2.1 | PDF-Export im Browser | MIT | https://github.com/parallax/jsPDF |
 | **svg2pdf.js** 2.9.0 | SVG → PDF für jsPDF | MIT | https://github.com/yWorks/svg2pdf.js |
+| **Fluent UI System Icons** (Microsoft) | Symbole der Werkzeugleiste (`app/icons.js`) | MIT | https://github.com/microsoft/fluentui-system-icons |
 
