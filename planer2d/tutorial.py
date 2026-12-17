@@ -17,7 +17,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QMessageBox, QPushButton, QVB
 from rackcore import APP_NAME, FORMAT_VERSION
 
 from . import APP_AUTHOR, APP_VERSION, EDITION
-from .theme import UI_ACCENT, UI_LINE, UI_MUTED, UI_ON_ACCENT, UI_RAISED, UI_TEXT
+from .theme import FLUENT, SCHEME, UI_ACCENT, UI_LINE, UI_MUTED, UI_ON_ACCENT, UI_RAISED, UI_TEXT
 
 
 def show_about(parent):
@@ -56,22 +56,32 @@ class TutorialOverlay(QWidget):
         self.setFocusPolicy(Qt.StrongFocus)
         self.bubble = QWidget(self)
         self.bubble.setObjectName("tutbubble")
-        self.bubble.setStyleSheet(
-            f"#tutbubble {{ background: {UI_RAISED}; border: 2px solid {UI_ACCENT};"
-            f" border-radius: 10px; }}"
-            f"#tutbubble QLabel {{ color: {UI_TEXT}; background: transparent; border: none; }}"
-            f"#tutbubble QPushButton {{ background: {UI_ACCENT}; color: {UI_ON_ACCENT};"
-            f" border: none; border-radius: 5px; padding: 6px 14px; font-weight: 700; }}"
-            f"#tutbubble QPushButton#flat {{ background: transparent; color: {UI_MUTED};"
-            f" border: 1px solid {UI_LINE}; font-weight: 400; }}")
+        if FLUENT:   # Glas – Dicht, Radius 16
+            glass = "#fbfbfb" if SCHEME == "light" else "#2c2c2c"
+            self.bubble.setStyleSheet(
+                f"#tutbubble {{ background: {glass}; border: 1px solid {UI_LINE}; border-radius: 16px; }}"
+                f"#tutbubble QLabel {{ color: {UI_TEXT}; background: transparent; border: none; }}"
+                f"#tutbubble QPushButton {{ background: {UI_ACCENT}; color: {UI_ON_ACCENT};"
+                f" border: 1px solid {UI_ACCENT}; border-radius: 4px; padding: 6px 16px; font-weight: 600; }}"
+                f"#tutbubble QPushButton#flat {{ background: transparent; color: {UI_TEXT};"
+                f" border: 1px solid {UI_LINE}; font-weight: 400; }}")
+        else:
+            self.bubble.setStyleSheet(
+                f"#tutbubble {{ background: {UI_RAISED}; border: 2px solid {UI_ACCENT};"
+                f" border-radius: 10px; }}"
+                f"#tutbubble QLabel {{ color: {UI_TEXT}; background: transparent; border: none; }}"
+                f"#tutbubble QPushButton {{ background: {UI_ACCENT}; color: {UI_ON_ACCENT};"
+                f" border: none; border-radius: 5px; padding: 6px 14px; font-weight: 700; }}"
+                f"#tutbubble QPushButton#flat {{ background: transparent; color: {UI_MUTED};"
+                f" border: 1px solid {UI_LINE}; font-weight: 400; }}")
         bl = QVBoxLayout(self.bubble)
         bl.setContentsMargins(16, 12, 16, 12)
         self.counter = QLabel()
-        self.counter.setStyleSheet(f"color:{UI_ACCENT}; font-weight:700; letter-spacing:1px;")
+        self.counter.setStyleSheet(f"color:{UI_ACCENT}; font-weight:{600 if FLUENT else 700}; letter-spacing:1px;")
         self.title = QLabel()
         f = QFont(self.title.font())
         f.setPointSizeF(f.pointSizeF() * 1.35)
-        f.setBold(True)
+        f.setWeight(QFont.DemiBold if FLUENT else QFont.Bold)
         self.title.setFont(f)
         self.title.setWordWrap(True)
         self.text = QLabel()

@@ -31,7 +31,8 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import QHBoxLayout, QToolButton, QWidget
 
-from planer2d.theme import CONFLICT_RED, UI_ACCENT, UI_MUTED, UI_TEXT, text_color
+from planer2d.theme import CONFLICT_RED, FLUENT, UI_ACCENT, text_color
+from planer2d.theme import MUTED_3D as UI_MUTED, TEXT_3D as UI_TEXT
 from rackcore import (
     CATEGORY_COLORS,
     EPS,
@@ -797,11 +798,18 @@ class RackView3D(QWidget):
         bar = QWidget(self)
         bar.setObjectName("view3dbar")
         bar.setStyleSheet(
-            "#view3dbar { background: rgba(30,30,30,170); border-radius: 6px; }"
-            "#view3dbar QToolButton { color: #ececec; background: transparent; border: none;"
-            " padding: 3px 7px; border-radius: 4px; }"
-            "#view3dbar QToolButton:hover { background: rgba(255,255,255,30); }"
-            f"#view3dbar QToolButton:checked {{ color: {UI_ACCENT}; }}")
+            ("#view3dbar { background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
+             " stop:0 rgba(70,70,70,200), stop:0.35 rgba(40,40,40,190), stop:1 rgba(40,40,40,190));"
+             " border: 1px solid rgba(255,255,255,30); border-top-color: rgba(255,255,255,60);"
+             " border-radius: 14px; }"
+             "#view3dbar QToolButton { color: #ffffff; background: transparent; border: none;"
+             " padding: 4px 8px; border-radius: 6px; }"
+             if FLUENT else
+             "#view3dbar { background: rgba(30,30,30,170); border-radius: 6px; }"
+             "#view3dbar QToolButton { color: #ececec; background: transparent; border: none;"
+             " padding: 3px 7px; border-radius: 4px; }")
+            + "#view3dbar QToolButton:hover { background: rgba(255,255,255,30); }"
+            + f"#view3dbar QToolButton:checked {{ color: {UI_ACCENT}; }}")
         lay = QHBoxLayout(bar)
         lay.setContentsMargins(4, 2, 4, 2)
         lay.setSpacing(0)

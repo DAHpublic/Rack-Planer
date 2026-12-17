@@ -447,7 +447,8 @@
     const conflicts = rack.conflicts();
     const conflictUids = new Set(conflicts.flatMap((c) => c.uids));
     const dups = duplicateIps(rack);
-    const [svg, geo] = R.render(rack, { side, selected: readOnly ? "" : selected, showOther, profile: showProfile });
+    const [svg, geo] = R.render(rack, { side, selected: readOnly ? "" : selected, showOther, profile: showProfile,
+      ink: ui.ink === "light" ? "screenLight" : "screen", selectColor: /^#[0-9a-f]{6}$/i.test(ui.accent || "") ? ui.accent : "" });
     const power = rack.totalPower();
     const status = `${SIDE_LABEL[side]}   |   Belegt vorne ${fmtU(rack.usedU(FRONT))} HE, hinten ${fmtU(rack.usedU(REAR))} HE von ` +
       `${rack.height_u} HE   |   Tiefe ${fmtNum(rack.depth_mm)} mm   |   Leistung: ${fmtNum(power)} W   |   Wärmelast: ` +

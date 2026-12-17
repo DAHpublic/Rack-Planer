@@ -13,7 +13,7 @@ Auf der [Release-Seite](https://github.com/DAHpublic/Rack-Planer/releases/latest
 | `Rack-Planer_v<Version>.exe` | **Desktop-Version** für Windows – herunterladen und starten, keine Installation |
 | `Rack-Planer-Web_v<Version>.zip` | **Webversion** für die Synology (Web Station) oder jeden Webserver mit PHP 7.4+ – Anleitung: [`web/SYNOLOGY.md`](web/SYNOLOGY.md) |
 
-Beide Versionen tragen dieselbe Versionsnummer (aktuell 2.06) und öffnen dieselben
+Beide Versionen tragen dieselbe Versionsnummer (aktuell 2.10) und öffnen dieselben
 Projektdateien (`.rack.json`).
 
 - **Desktop-Version:** ein Programm mit drei Ansichten, umschaltbar in der Leiste:
@@ -30,6 +30,11 @@ Projektdateien (`.rack.json`).
 > warnen („Weitere Informationen“ → „Trotzdem ausführen“).
 
 ## Funktionen
+- **Farbschema** (Ansicht → Farbschema): Fluent-Design im Stil von Windows 11 mit „Liquid
+  Glass“ für Leisten, Menüs und Dialoge – hell oder dunkel wie das System oder fest gewählt –
+  oder **Klassisch** (das bisherige dunkle Farbschema mit Orange). Die Desktop-Version merkt sich
+  die Wahl in `%APPDATA%\DAHpublic\Rack-Planer.ini` und startet dafür kurz neu; die Webversion
+  merkt sie sich im Browser.
 - Schrankhöhe in HE einstellen (Schnellwahl 6/9/12/15/22/42/47 HE)
 - Einbautiefe des Schranks (Standard 800 mm, Schnellwahl 45/60/80/100/120 cm) und Tiefe jedes Geräts;
   alle Vorlagen mit realen Tiefen (Synology laut Datenblatt, sonst typische Werte, als „ca.“ markiert)
@@ -109,7 +114,7 @@ Dateien entstehen nur dort, wo du speicherst oder exportierst.
 1. Python 3.10 oder neuer von https://www.python.org installieren
    („Add python.exe to PATH“ anhaken).
 2. `build.bat` doppelklicken.
-3. Ergebnis: `dist\Rack-Planer_v<Version>.exe`, z. B. `Rack-Planer_v2.06.exe` (eine einzelne
+3. Ergebnis: `dist\Rack-Planer_v<Version>.exe`, z. B. `Rack-Planer_v2.10.exe` (eine einzelne
    Datei, ohne Installation lauffähig). Die Versionsnummer steht in `APP_VERSION` in
    `rackcore/version.py` (gilt für Desktop und Web); ältere EXE-Dateien werden nie überschrieben. Für eine neue EXE zuerst
    die Version erhöhen. Versionsnummer und Entwickler stehen auch in den Dateieigenschaften.

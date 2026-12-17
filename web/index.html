@@ -6,25 +6,27 @@
 <title>Rack-Planer</title>
 <link rel="icon" href="app/rack.svg" type="image/svg+xml">
 <link rel="stylesheet" href="app/app.css?v=__V__">
+<link rel="stylesheet" href="app/fluent.css?v=__V__">
+<script src="app/theme.js?v=__V__"></script>
 </head>
 <body>
 <header class="toolbar" id="toolbar">
-  <button class="tb" data-act="open" title="Gespeicherte Schränke anzeigen und öffnen (Strg + O)">Schränke …</button>
-  <button class="tb" data-act="new" title="Neuer Schrank">Neu</button>
-  <button class="tb menu" data-menu="save" id="tb-save" title="Speichern (Strg + S)">Speichern</button>
+  <button class="tb" data-act="open" data-icon="folder_open" title="Gespeicherte Schränke anzeigen und öffnen (Strg + O)">Schränke …</button>
+  <button class="tb" data-act="new" data-icon="document_add" title="Neuer Schrank">Neu</button>
+  <button class="tb menu" data-menu="save" data-icon="save" id="tb-save" title="Speichern (Strg + S)">Speichern</button>
   <span class="sep"></span>
-  <button class="tb menu" data-menu="export" id="tb-export" title="Als PDF oder Bild exportieren">Exportieren</button>
+  <button class="tb menu" data-menu="export" data-icon="share" id="tb-export" title="Als PDF oder Bild exportieren">Exportieren</button>
   <span class="sep"></span>
-  <button class="tb" data-act="undo" id="tb-undo" title="Rückgängig (Strg + Z)">Rückgängig</button>
-  <button class="tb" data-act="redo" id="tb-redo" title="Wiederholen (Strg + Y)">Wiederholen</button>
+  <button class="tb" data-act="undo" data-icon="arrow_undo" id="tb-undo" title="Rückgängig (Strg + Z)">Rückgängig</button>
+  <button class="tb" data-act="redo" data-icon="arrow_redo" id="tb-redo" title="Wiederholen (Strg + Y)">Wiederholen</button>
   <span class="sep"></span>
-  <button class="tb" data-act="front" id="tb-front" title="Vorderseite anzeigen (Strg + R wechselt)">Vorderseite</button>
-  <button class="tb" data-act="rear" id="tb-rear" title="Rückseite anzeigen (Strg + R wechselt)">Rückseite</button>
-  <button class="tb" data-act="view3d" id="tb-3d" title="Frei drehbare 3D-Ansicht (Strg + 3)">3D</button>
+  <button class="tb" data-act="front" data-icon="rectangle_landscape" id="tb-front" title="Vorderseite anzeigen (Strg + R wechselt)">Vorderseite</button>
+  <button class="tb" data-act="rear" data-icon="flip_horizontal" id="tb-rear" title="Rückseite anzeigen (Strg + R wechselt)">Rückseite</button>
+  <button class="tb" data-act="view3d" data-icon="cube" id="tb-3d" title="Frei drehbare 3D-Ansicht (Strg + 3)">3D</button>
   <label class="check tb-check" id="tb-profile" title="Seitenansicht mit der Tiefe rechts neben dem Schrank ein-/ausblenden"><input type="checkbox" id="cb-profile" checked> Seitenansicht</label>
   <span class="sep"></span>
-  <button class="tb menu" data-menu="view">Ansicht</button>
-  <button class="tb menu" data-menu="help">Hilfe</button>
+  <button class="tb menu" data-menu="view" data-icon="eye">Ansicht</button>
+  <button class="tb menu" data-menu="help" data-icon="question_circle">Hilfe</button>
   <span class="spacer"></span>
   <span class="doc-title" id="doc-title"></span>
 </header>
@@ -69,9 +71,9 @@
       <div id="view3d" hidden></div>
       <div class="loading" id="loading">Lade …</div>
       <div class="zoombar">
-        <button class="btn" data-act="zoom-out" title="Verkleinern">−</button>
+        <button class="btn" data-act="zoom-out" title="Verkleinern" aria-label="Verkleinern">−</button>
         <button class="btn" data-act="fit" title="Anpassen (Strg + 0)">Anpassen</button>
-        <button class="btn" data-act="zoom-in" title="Vergrößern (Strg + Mausrad)">+</button>
+        <button class="btn" data-act="zoom-in" title="Vergrößern (Strg + Mausrad)" aria-label="Vergrößern">+</button>
       </div>
     </div>
   </section>
@@ -165,6 +167,7 @@
 <noscript><p style="padding:20px">Der Rack-Planer braucht JavaScript.</p></noscript>
 <script src="app/lib/jspdf.umd.min.js"></script>
 <script src="app/lib/svg2pdf.umd.min.js"></script>
+<script src="app/icons.js?v=__V__"></script>
 <script src="app/core.js?v=__V__"></script>
 <script src="app/textfit.js?v=__V__"></script>
 <script src="app/render.js?v=__V__"></script>

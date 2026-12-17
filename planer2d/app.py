@@ -14,7 +14,7 @@ from rackcore import APP_NAME
 
 from . import APP_AUTHOR, APP_VERSION
 from .mainwindow3d import MainWindow3D
-from .theme import apply_dark_theme
+from .theme import apply_theme, polish_window
 
 
 def app_icon() -> QIcon:
@@ -37,9 +37,10 @@ def main():
     app.setApplicationName(APP_NAME)
     app.setApplicationVersion(APP_VERSION)
     app.setOrganizationName(APP_AUTHOR)
-    apply_dark_theme(app)
+    apply_theme(app)
     app.setWindowIcon(app_icon())
     win = MainWindow3D()
+    polish_window(win)
     win.show()
     if len(sys.argv) > 1:
         arg = Path(sys.argv[1])

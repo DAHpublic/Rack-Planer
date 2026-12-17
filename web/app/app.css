@@ -39,6 +39,7 @@ a { color: var(--accent); }
 .menu-pop .check::before { content: "✓ "; color: var(--accent); }
 .menu-pop .nocheck::before { content: "✓ "; visibility: hidden; }
 .menu-pop hr { border: none; border-top: 1px solid var(--line); margin: 4px 2px; }
+.menu-pop .cap { color: var(--muted); font-size: 11px; padding: 4px 10px 2px; }
 
 /* --- Aufteilung ------------------------------------------------------------ */
 .layout { display: grid; grid-template-columns: minmax(300px, 380px) minmax(320px, 1fr) minmax(330px, 400px);
@@ -219,3 +220,4 @@ table.racks .acts { display: flex; gap: 4px; justify-content: flex-end; }
   .props { max-height: none; }
   .tabs { min-height: 260px; }
 }
+.fi { display: none; }

@@ -36,6 +36,8 @@
       select: UI_ACCENT, subtitle: "#555b63", ghost: "#6f757d", profile_bg: "#ffffff",
     },
   };
+  // Bildschirm im hellen Fluent-Farbschema: heller Schrank wie im Export
+  RACK_INK.screenLight = Object.assign({}, RACK_INK.print, { profile_bg: "#fbfbfb" });
 
   /* --- Farben (wie QColor.darker/lighter) --- */
   const rgb = (c) => { c = c.replace("#", ""); return [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255); };
@@ -461,8 +463,9 @@
   /** SVG des Schranks und Geometrie-Daten für den Browser.
    *  Für Exporte: showOther=false, profile=false, ink="print", interactive=false. */
   function render(rack, { side = FRONT, selected = "", showOther = true, profile = true, sideLabel = true, footer = "",
-    ink = "screen", interactive = true, fontFamily = FONT_FAMILY } = {}) {
-    const p = new Painter(rack, RACK_INK[ink], interactive);
+    ink = "screen", interactive = true, fontFamily = FONT_FAMILY, selectColor = "" } = {}) {
+    const inkSet = selectColor ? Object.assign({}, RACK_INK[ink] || RACK_INK.screen, { select: selectColor }) : RACK_INK[ink];
+    const p = new Painter(rack, inkSet, interactive);
     const geo = p.geo;
     p.frame(side, sideLabel, footer);
     const bad = showOther || profile ? rack.conflictUids() : new Set();

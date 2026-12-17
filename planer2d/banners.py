@@ -15,7 +15,8 @@ from rackcore import (
     CAT_FIREWALL, SIDE_LABEL, Conflict, Item, Rack, fmt_date, fmt_range, other_side,
 )
 
-from .theme import CONFLICT_RED, UI_ACCENT, UI_ERROR, UI_ON_ACCENT, UI_RAISED, UI_TEXT
+from .theme import (CONFLICT_RED, FLUENT, SCHEME, UI_ACCENT, UI_ACCENT_HOVER, UI_ERROR, UI_LINE,
+                    UI_ON_ACCENT, UI_RAISED, UI_TEXT)
 
 
 INFO, WARN, CLOCK = "info", "warn", "clock"
@@ -137,6 +138,30 @@ class Banner(QFrame):
         Banner._n += 1
         name = f"banner{Banner._n}"
         self.setObjectName(name)
+        if FLUENT:
+            # Glas – Dicht (Radius 12), Status über Symbol und schmalen Marker links
+            glass = "rgba(251, 251, 251, 235)" if SCHEME == "light" else "rgba(44, 44, 44, 235)"
+            self.setStyleSheet(
+                f"#{name} {{ background: {glass}; border: 1px solid {UI_LINE};"
+                f" border-left: 3px solid {color}; border-radius: 12px; }}"
+                f"#{name} QLabel {{ color: {UI_TEXT}; background: transparent; border: none; }}"
+                f"#{name} QPushButton {{ background: {color}; color: {'#ffffff' if color == CONFLICT_RED else UI_ON_ACCENT};"
+                f" border: 1px solid {color}; border-radius: 4px; padding: 5px 14px; font-weight: 600; }}"
+                f"#{name} QPushButton:hover {{ background: {UI_ACCENT_HOVER if color == UI_ACCENT else color}; }}"
+                f"#{name} QPushButton[flat=\"true\"] {{ background: transparent; color: {UI_TEXT};"
+                f" border: 1px solid {UI_LINE}; font-weight: 400; }}")
+        else:
+            self._classic_style(name, color)
+        self.lay = QHBoxLayout(self)
+        self.lay.setContentsMargins(12, 8, 8, 8)
+        ic = BannerIcon(icon, color)
+        self.text = QLabel()
+        self.text.setWordWrap(True)
+        self.lay.addWidget(ic, 0, Qt.AlignVCenter)
+        self.lay.addWidget(self.text, 1)
+        self.hide()
+
+    def _classic_style(self, name: str, color: str):
         self.setStyleSheet(
             f"#{name} {{ background: {_translucent(UI_RAISED)}; border: 1px solid {color};"
             f" border-radius: 6px; }}"
@@ -146,14 +171,6 @@ class Banner(QFrame):
             f"#{name} QPushButton:hover {{ background: #f39327; }}"
             f"#{name} QPushButton[flat=\"true\"] {{ background: transparent; color: {UI_TEXT};"
             f" border: 1px solid #555; font-weight: 400; }}")
-        self.lay = QHBoxLayout(self)
-        self.lay.setContentsMargins(12, 8, 8, 8)
-        ic = BannerIcon(icon, color)
-        self.text = QLabel()
-        self.text.setWordWrap(True)
-        self.lay.addWidget(ic, 0, Qt.AlignVCenter)
-        self.lay.addWidget(self.text, 1)
-        self.hide()
 
     def add_button(self, text: str, slot, flat: bool = False) -> QPushButton:
         b = QPushButton(text)

@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
-from PySide6.QtCore import QDate, QSize, Qt, QTimer
+from PySide6.QtCore import QDate, QProcess, QSize, Qt, QTimer
 from PySide6.QtGui import QAction, QActionGroup, QColor, QIcon, QKeySequence, QPixmap
 from PySide6.QtWidgets import (
-    QAbstractItemView, QCheckBox, QComboBox, QDateEdit, QDialog, QDoubleSpinBox, QFileDialog,
+    QAbstractItemView, QApplication, QCheckBox, QComboBox, QDateEdit, QDialog, QDoubleSpinBox, QFileDialog,
     QFormLayout, QFrame, QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMainWindow,
     QMenu, QMessageBox, QPushButton, QTabWidget, QListWidget, QListWidgetItem, QSpinBox, QSplitter, QToolButton, QTreeWidget, QTreeWidgetItem,
     QScrollArea, QSizePolicy, QVBoxLayout, QWidget,
@@ -31,7 +32,8 @@ from .dialogs import DeviceDialog, ExportDialog
 from .export import export_pdf, export_png, export_svg
 from .licenses import show_licenses
 from .scene import RackView
-from .theme import CONFLICT_RED, IP_BAD_CSS, IP_DUP_CSS, UI_ACCENT, UI_MUTED, UNDO_LIMIT
+from .theme import (CONFLICT_RED, IP_BAD_CSS, IP_DUP_CSS, THEME_LABELS, THEME_PREF, THEME_PREFS,
+                    UI_MUTED, UI_WARNING, UNDO_LIMIT, save_pref)
 from .tutorial import TutorialOverlay, show_about, tutorial_steps
 
 FILE_FILTER = "Rack-Planer-Projekt (*.rack.json *.json)"
@@ -148,6 +150,7 @@ class MainWindow(QMainWindow):
         for n in (6, 9, 12, 15, 22, 42, 47):
             b = QPushButton(str(n))
             b.setFixedWidth(34)
+            b.setProperty("preset", True)
             b.setToolTip(f"{n} HE")
             b.clicked.connect(lambda _=False, n=n: self.rack_height.setValue(n))
             presets.addWidget(b)
@@ -168,6 +171,7 @@ class MainWindow(QMainWindow):
         for n in DEPTH_PRESETS:
             b = QPushButton(f"{n // 10}")
             b.setFixedWidth(38)
+            b.setProperty("preset", True)
             b.setToolTip(f"{n} mm")
             b.clicked.connect(lambda _=False, n=n: self.rack_depth.setValue(n))
             dpresets.addWidget(b)
@@ -235,8 +239,8 @@ class MainWindow(QMainWindow):
                 tip += " · auf Einbauschienen (blockiert die Gegenseite)"
             ti.setToolTip(0, tip)
             if not t.rackmount:
-                ti.setForeground(0, QColor(UI_ACCENT))
-                ti.setForeground(1, QColor(UI_ACCENT))
+                ti.setForeground(0, QColor(UI_WARNING))
+                ti.setForeground(1, QColor(UI_WARNING))
         self.tree.expandAll()
         self.tree.itemDoubleClicked.connect(lambda it, _c: self.add_from_tree(it))
         v.addWidget(self.tree)
@@ -251,7 +255,7 @@ class MainWindow(QMainWindow):
         row.addWidget(b1)
         row.addWidget(b2)
         v.addLayout(row)
-        legend = QLabel(f"<span style='color:{UI_ACCENT}'>Orange</span> = nicht rackfähig, "
+        legend = QLabel(f"<span style='color:{UI_WARNING}'>Orange</span> = nicht rackfähig, "
                         "wird auf einen Fachboden gestellt und lässt sich dort frei "
                         "per Drag & Drop verschieben")
         legend.setWordWrap(True)
@@ -538,13 +542,27 @@ class MainWindow(QMainWindow):
         flip = act("Seite wechseln", lambda: self.set_side(other_side(self.view.side)), "Ctrl+R")
         self.act_other = act("Gegenseite andeuten", self.on_view_options, checkable=True)
         self.act_other.setChecked(True)
+        # Farbschema (Fluent hell/dunkel oder klassisch) – gilt ab dem nächsten Start
+        theme_menu = QMenu("Farbschema", self)
+        theme_grp = QActionGroup(self)
+        self.theme_actions = {}
+        for pref in THEME_PREFS:
+            a = QAction(THEME_LABELS[pref], self)
+            a.setCheckable(True)
+            a.setChecked(pref == THEME_PREF)
+            a.triggered.connect(lambda _c=False, p=pref: self.choose_theme(p))
+            theme_grp.addAction(a)
+            theme_menu.addAction(a)
+            self.theme_actions[pref] = a
+        self.act_theme = theme_menu.menuAction()
         menu_button("Ansicht", [
             flip, self.act_other, self.act_profile, None,
             act("Vergrößern", lambda: self.view.zoom(1.2), QKeySequence.ZoomIn),
             act("Verkleinern", lambda: self.view.zoom(1 / 1.2), QKeySequence.ZoomOut),
             act("Anpassen", self.view.fit, "Ctrl+0"), None,
             act("Vorlage suchen", self._focus_search, QKeySequence.Find),
-            act("Historie anzeigen", self.show_history, "Ctrl+H"),
+            act("Historie anzeigen", self.show_history, "Ctrl+H"), None,
+            self.act_theme,
         ])
         menu_button("Hilfe", [
             act("Tutorial", self.start_tutorial, "F1"),
@@ -553,6 +571,36 @@ class MainWindow(QMainWindow):
             act("Lizenzen", lambda: show_licenses(self)),
             act("Über Qt", lambda: QMessageBox.aboutQt(self, "Über Qt")),
         ])
+
+    def choose_theme(self, pref: str):
+        """Ansicht → Farbschema: speichern und auf Wunsch gleich neu starten."""
+        if pref == THEME_PREF:
+            return
+        save_pref(pref)
+        box = QMessageBox(QMessageBox.Question, "Farbschema",
+                          f"Das Farbschema „{THEME_LABELS[pref]}“ gilt ab dem nächsten Start.\n\n"
+                          "Rack-Planer jetzt neu starten?", parent=self)
+        now = box.addButton("Jetzt neu starten", QMessageBox.AcceptRole)
+        box.addButton("Später", QMessageBox.RejectRole)
+        box.setDefaultButton(now)
+        box.exec()
+        if box.clickedButton() is now:
+            self.restart()
+
+    def restart(self):
+        """Rack-Planer neu starten; ungesicherte Änderungen fragt das Schließen ab.
+        Eine gespeicherte Datei wird nach dem Neustart wieder geöffnet."""
+        path = str(self.path) if self.path else ""
+        if not self.close():
+            return
+        if getattr(sys, "frozen", False):
+            prog, args = sys.executable, []
+        else:
+            prog, args = sys.executable, [sys.argv[0]]
+        if path and Path(path).is_file():
+            args.append(path)
+        QProcess.startDetached(prog, args)
+        QApplication.instance().quit()
 
     # --- Zustand ------------------------------------------------------------
     def load_document(self, doc: RackDocument):
@@ -824,7 +872,7 @@ class MainWindow(QMainWindow):
             elif it.rackmount:
                 self.p_mount.setText("19\"-Rackmontage")
             else:
-                self.p_mount.setText(f"<span style='color:{UI_ACCENT}'>nicht rackfähig – "
+                self.p_mount.setText(f"<span style='color:{UI_WARNING}'>nicht rackfähig – "
                                      "ohne Fachboden eingesetzt</span>")
             self.p_shelf_btn.setVisible(not shelf and not it.rackmount and not it.shelf_id)
         self._loading = False

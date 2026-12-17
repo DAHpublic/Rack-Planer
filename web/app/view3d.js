@@ -20,7 +20,8 @@ const View3D = (() => {
   const OUTER_HALF = 300.0, POST = 30.0, CAB_EXTRA = 70.0, TOP_H = 40.0, BASE_H = 40.0, PLINTH_H = 60.0;
   const EAR_D = 4.0, PLATE_H = 6.0, UNKNOWN_DEPTH = 40.0, EPS = 1e-6, NEAR = 20.0;
   const HOLE_X = 232.5, HOLE_SIZE = 9.5, HOLE_OFFSETS = [6.35, 6.35 + 15.875, 6.35 + 2 * 15.875];
-  const ACCENT = "#e8800c", RED = "#e5413a", TEXT = "#ececec", MUTED = "#a9adb0";
+  let ACCENT = "#e8800c";
+  const RED = "#e5413a", TEXT = "#ececec", MUTED = "#a9adb0";
   const FACES = [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]];
   const PRESETS = { front: [0, 6], rear: [180, 6], left: [-90, 4], right: [90, 4], top: [-20, 72], iso: [-32, 16] };
   const rad = (d) => d * Math.PI / 180;
@@ -850,5 +851,8 @@ const View3D = (() => {
     return frac === 0 ? String(whole) : `${whole}${frac === 1 ? "⅓" : "⅔"}`;
   }
 
-  return { create, buildBoxes, render, camera, projector, U_MM, PLATE_H };
+  /** Akzentfarbe für Auswahl und Hinweise (folgt dem Farbschema der Oberfläche). */
+  function setAccent(hex) { if (/^#[0-9a-f]{6}$/i.test(hex)) ACCENT = hex; }
+
+  return { create, buildBoxes, render, camera, projector, setAccent, U_MM, PLATE_H };
 })();
