@@ -26,7 +26,7 @@ from rackcore.version import version_label
 
 from . import APP_AUTHOR, APP_VERSION, EDITION
 from .mainwindow import MainWindow
-from .theme import UI_MUTED, UI_TEXT
+from .theme import MUTED_3D, TEXT_3D
 from .tutorial import Step, TutorialOverlay, tutorial_steps
 from .view3d import RackView3D
 
@@ -260,12 +260,12 @@ class MainWindow3D(MainWindow):
         f.setPixelSize(22)
         f.setBold(True)
         p.setFont(f)
-        p.setPen(QColor(UI_TEXT))
+        p.setPen(QColor(TEXT_3D))
         p.drawText(QRectF(20, 14, w - 40, 30), Qt.AlignLeft | Qt.AlignVCenter, self.rack.name)
         f.setPixelSize(14)
         f.setBold(False)
         p.setFont(f)
-        p.setPen(QColor(UI_MUTED))
+        p.setPen(QColor(MUTED_3D))
         p.drawText(QRectF(20, 44, w - 40, 22), Qt.AlignLeft | Qt.AlignVCenter,
                    f"Stand: {fmt_date(self.rack.as_of)}   ·   {self.rack.power_summary()}")
 

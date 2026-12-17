@@ -13,7 +13,7 @@ from rackcore import (
     fmt_date, fmt_range, other_side, snap_third,
 )
 
-from .theme import CONFLICT_RED, UI_ACCENT, UI_SUNKEN, ink, text_color as _text_color
+from .theme import CONFLICT_RED, UI_CANVAS, UI_WARNING, ink, text_color as _text_color
 
 U_PX = 32.0             # Höhe einer HE in Szeneneinheiten
 INNER_W = 440.0         # Innenbreite (19")
@@ -468,7 +468,7 @@ class GhostItem(QGraphicsItem):
         p.setPen(QPen(ink("ghost"), 1.2, Qt.DashLine))
         p.drawRoundedRect(r, 3, 3)
         if self.blocked:
-            p.setBrush(QBrush(QColor(UI_ACCENT), Qt.BDiagPattern))
+            p.setBrush(QBrush(QColor(UI_WARNING), Qt.BDiagPattern))
             p.setPen(Qt.NoPen)
             p.drawRoundedRect(r, 3, 3)
         f = QFont(p.font())
@@ -484,12 +484,12 @@ class GhostItem(QGraphicsItem):
             p.drawText(QRectF(tr.left(), tr.center().y() - fm.height(), tr.width(), fm.height()),
                        Qt.AlignLeft | Qt.AlignVCenter, fm.elidedText(main, Qt.ElideRight,
                                                                      tr.width()))
-            p.setPen(QColor(UI_ACCENT) if self.blocked else ink("ghost"))
+            p.setPen(QColor(UI_WARNING) if self.blocked else ink("ghost"))
             p.drawText(QRectF(tr.left(), tr.center().y(), tr.width(), fm.height()),
                        Qt.AlignLeft | Qt.AlignVCenter, hint)
         else:
             hw = fm.horizontalAdvance(hint) + 4
-            p.setPen(QColor(UI_ACCENT) if self.blocked else ink("ghost"))
+            p.setPen(QColor(UI_WARNING) if self.blocked else ink("ghost"))
             p.drawText(tr, Qt.AlignRight | Qt.AlignVCenter, hint)
             p.setPen(ink("ghost"))
             p.drawText(QRectF(tr.left(), tr.top(), tr.width() - hw - 6, tr.height()),
@@ -666,7 +666,7 @@ class RackView(QGraphicsView):
         self.selected_uid = ""
         self.setScene(QGraphicsScene(self))
         self.setRenderHints(QPainter.Antialiasing | QPainter.TextAntialiasing)
-        self.setBackgroundBrush(QColor(UI_SUNKEN))
+        self.setBackgroundBrush(QColor(UI_CANVAS))
         self.setFrameShape(QFrame.NoFrame)
         self.setDragMode(QGraphicsView.NoDrag)
         self._drag_uid = ""

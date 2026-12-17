@@ -147,7 +147,8 @@ function op(name, args = {}, opts = {}) {
 }
 
 function uiPayload(extra = {}) {
-  return { side: S.ui.side, selected: S.ui.selected, show_other: S.ui.show_other, show_profile: S.ui.show_profile, fine: S.ui.fine, ...extra };
+  return { side: S.ui.side, selected: S.ui.selected, show_other: S.ui.show_other, show_profile: S.ui.show_profile, fine: S.ui.fine,
+    ink: RackTheme.ink(), accent: RackTheme.accent(), ...extra };
 }
 
 /** Nur neu anzeigen (Auswahl, Seite, Ansicht geändert). */
@@ -1366,7 +1367,8 @@ const MENUS = {
   view: () => [["Seite wechseln", "flip", "Strg + R"], [(S.ui.show_other ? "✓" : "") + "Gegenseite andeuten", "other", "", S.ui.show_other],
     [(S.ui.show_profile ? "✓" : "") + "Seitenansicht", "profile", "", S.ui.show_profile], null,
     ["Vergrößern", "zoom-in", "Strg + Mausrad"], ["Verkleinern", "zoom-out"], ["Anpassen", "fit", "Strg + 0"], null,
-    ["Vorlage suchen", "search", "Strg + F"], ["Historie anzeigen", "history", "Strg + H"]],
+    ["Vorlage suchen", "search", "Strg + F"], ["Historie anzeigen", "history", "Strg + H"], null,
+    "Farbschema", ...RackTheme.PREFS.map((p) => [RackTheme.LABELS[p], "theme:" + p, "", RackTheme.pref() === p])],
   help: () => [["Tutorial", "tutorial", "F1"], ["Infos über Rack-Planer", "about"], null, ["Programm aktualisieren …", "update"]],
 };
 
@@ -1375,11 +1377,12 @@ function openMenu(btn, name) {
   const pop = h("div", { class: "menu-pop", id: "menu-pop" });
   for (const entry of MENUS[name]()) {
     if (!entry) { pop.append(h("hr")); continue; }
+    if (typeof entry === "string") { pop.append(h("div", { class: "cap", text: entry })); continue; }
     let [label, act, key, checked] = entry;
     const isCheck = checked !== undefined;
     if (isCheck) label = label.replace(/^✓/, "");
     const b = h("button", {}, h("span", { class: isCheck ? (checked ? "check" : "nocheck") : "", text: label }), h("span", { class: "key", text: key || "" }));
-    b.addEventListener("click", () => { closeMenu(); ACTIONS[act](); });
+    b.addEventListener("click", () => { closeMenu(); if (act.startsWith("theme:")) RackTheme.set(act.slice(6)); else ACTIONS[act](); });
     pop.append(b);
   }
   document.body.append(pop);
@@ -1433,7 +1436,8 @@ function showAbout() {
     "Beschriftung mit IP-Adressen, Leistung und Wärmelast, Export als PDF, PNG und SVG, Historie früherer Stände.</p>" +
     "<p>Die Schränke liegen auf dem Server (NAS, PHP) und stehen allen im Netzwerk zur Verfügung. Dateien der Desktop-Version " +
     "(<b>.rack.json</b>) lassen sich importieren und wieder herunterladen – das Format ist in allen Versionen gleich.</p>" +
-    "<p>Kurze Einführung: <b>Hilfe → Tutorial</b> (F1).</p>" });
+    "<p>Kurze Einführung: <b>Hilfe → Tutorial</b> (F1). Das Farbschema (Fluent hell/dunkel oder Klassisch) " +
+    "wählst du unter <b>Ansicht → Farbschema</b>.</p>" });
 }
 
 const RELEASES_URL = "https://github.com/DAHpublic/Rack-Planer/releases";
@@ -1569,7 +1573,25 @@ function startTutorial() {
 /* ------------------------------------------------------------------------------------ */
 /* Start                                                                                  */
 /* ------------------------------------------------------------------------------------ */
+/** Fluent-Symbole in Leisten-Schaltflächen (data-icon); im klassischen Farbschema ausgeblendet. */
+function addIcons() {
+  for (const el of $$("[data-icon]")) {
+    const d = FLUENT_ICONS[el.dataset.icon];
+    if (!d) continue;
+    el.insertAdjacentHTML("afterbegin", `<svg class="fi" viewBox="0 0 20 20" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`);
+  }
+}
+
+/** Farbschema gewechselt (Menü oder System hell/dunkel): Zeichnung und 3D neu einfärben. */
+function themeChanged() {
+  View3D.setAccent(RackTheme.accent());
+  if (S.rack) refresh();
+}
+
 async function main() {
+  addIcons();
+  View3D.setAccent(RackTheme.accent());
+  RackTheme.onChange(themeChanged);
   try {
     await RackLocal.init();
     S.meta = await getJSON("/api/meta");

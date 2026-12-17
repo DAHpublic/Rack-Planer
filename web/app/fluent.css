@@ -1,0 +1,370 @@
+/* Rack-Planer Web – Farbschema „Fluent“ (Windows-11-Anmutung mit Liquid Glass) nach DESIGN.md.
+ *
+ * Gilt nur für <html data-theme="fluent"> (theme.js setzt das Attribut); das klassische
+ * Farbschema steht unverändert in app.css. data-scheme="light" | "dark" folgt dem System
+ * oder der Wahl unter Ansicht → Farbschema.
+ *
+ * Glas nur für schwebende Ebenen: Leisten, Menüs, Dialoge, Hinweise, Toasts.
+ * Inhalt (Schrank, Vorlagen, Geräteliste, Eigenschaften) liegt auf ruhigen Karten.
+ */
+
+/* --- Tokens ------------------------------------------------------------------------------ */
+html[data-theme="fluent"] {
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --r-dialog: 16px; --r-bar: 14px; --r-menu: 12px; --r-card: 10px; --r-box: 8px; --r-row: 6px; --r-ctl: 4px; --r-pill: 9px;
+
+  --success: #2e9e5b; --warning: #c77c02; --critical: #c42b1c;
+
+  /* hell (WinUI-Standardwerte) */
+  --accent: #0067c0; --on-accent: #ffffff; --accent-hover: #1975c5;
+  --text: rgba(0, 0, 0, .894); --text2: rgba(0, 0, 0, .62); --text3: rgba(0, 0, 0, .447); --disabled: rgba(0, 0, 0, .36);
+  --card: rgba(255, 255, 255, .70); --card2: rgba(246, 246, 246, .50); --card-stroke: rgba(0, 0, 0, .059);
+  --subtle2: rgba(0, 0, 0, .035); --subtle3: rgba(0, 0, 0, .024); --divider: rgba(0, 0, 0, .059);
+  --ctl: rgba(255, 255, 255, .70); --ctl-hover: rgba(249, 249, 249, .50); --ctl-press: rgba(249, 249, 249, .30);
+  --ctl-stroke: rgba(0, 0, 0, .059); --ctl-stroke-bottom: rgba(0, 0, 0, .16); --ctl-strong: rgba(0, 0, 0, .447);
+  --input: rgba(255, 255, 255, .70); --input-focus: #ffffff;
+  --base: #f3f3f3; --base3: #f9f9f9; --dim: rgba(0, 0, 0, .45);
+  --critical-text: #c42b1c; --critical-bg: #fde7e9; --warning-text: #9d5d00; --warning-bg: #fff4ce;
+
+  /* Glas: Tönung, Lichtverlauf, Lichtkante, Wölbung, Schatten */
+  --g-clear: rgba(255, 255, 255, .25); --g-std: rgba(255, 255, 255, .55); --g-dense: rgba(255, 255, 255, .80);
+  --g-sheen: rgba(255, 255, 255, .18); --g-edge-hi: rgba(255, 255, 255, .55); --g-edge-lo: rgba(255, 255, 255, .10);
+  --g-inner: rgba(0, 0, 0, .06); --g-drop: rgba(0, 0, 0, .12); --g-stroke: rgba(0, 0, 0, .07);
+
+  /* Fensterhintergrund (Mica-Ersatz): neutral, ganz leicht vom Akzent getönt */
+  --backdrop:
+    radial-gradient(1200px 700px at 8% -10%, rgba(0, 103, 192, .10), transparent 60%),
+    radial-gradient(900px 600px at 105% 110%, rgba(0, 103, 192, .07), transparent 60%),
+    #f3f3f3;
+  --canvas: rgba(255, 255, 255, .55);
+  color-scheme: light;
+}
+html[data-theme="fluent"][data-scheme="dark"] {
+  --accent: #4cc2ff; --on-accent: #000000; --accent-hover: #47b1e8;
+  --text: #ffffff; --text2: rgba(255, 255, 255, .773); --text3: rgba(255, 255, 255, .53); --disabled: rgba(255, 255, 255, .365);
+  --card: rgba(255, 255, 255, .051); --card2: rgba(255, 255, 255, .031); --card-stroke: rgba(0, 0, 0, .10);
+  --subtle2: rgba(255, 255, 255, .059); --subtle3: rgba(255, 255, 255, .039); --divider: rgba(255, 255, 255, .082);
+  --ctl: rgba(255, 255, 255, .059); --ctl-hover: rgba(255, 255, 255, .082); --ctl-press: rgba(255, 255, 255, .031);
+  --ctl-stroke: rgba(255, 255, 255, .07); --ctl-stroke-bottom: rgba(255, 255, 255, .14); --ctl-strong: rgba(255, 255, 255, .545);
+  --input: rgba(255, 255, 255, .059); --input-focus: #1e1e1e;
+  --base: #202020; --base3: #282828;
+  --critical-text: #ff99a4; --critical-bg: #442726; --warning-text: #fce100; --warning-bg: #433519;
+
+  --g-clear: rgba(32, 32, 32, .15); --g-std: rgba(32, 32, 32, .50); --g-dense: rgba(32, 32, 32, .70);
+  --g-sheen: rgba(255, 255, 255, .08); --g-edge-hi: rgba(255, 255, 255, .22); --g-edge-lo: rgba(255, 255, 255, .05);
+  --g-inner: rgba(0, 0, 0, .30); --g-drop: rgba(0, 0, 0, .35); --g-stroke: rgba(255, 255, 255, .06);
+
+  --backdrop:
+    radial-gradient(1200px 700px at 8% -10%, rgba(76, 194, 255, .08), transparent 60%),
+    radial-gradient(900px 600px at 105% 110%, rgba(76, 194, 255, .05), transparent 60%),
+    #202020;
+  --canvas: rgba(255, 255, 255, .03);
+  color-scheme: dark;
+}
+html[data-theme="fluent"] {
+  --accent-subtle: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-medium: color-mix(in srgb, var(--accent) 20%, transparent);
+  --accent-strong: color-mix(in srgb, var(--accent) 85%, transparent);
+  /* alte Variablen aus app.css auf Fluent-Werte umbiegen */
+  --bg: var(--base); --sunken: var(--card); --raised: var(--ctl); --line: var(--divider); --muted: var(--text2);
+  --error: var(--critical); --conflict: var(--critical); --toolbar: var(--g-std); --ui-font: var(--font);
+}
+
+/* --- Glas-Bausteine ------------------------------------------------------------------- */
+html[data-theme="fluent"] :is(.toolbar, .statusbar, .zoombar, .v3d-bar, .toast, .banners .bn-head),
+html[data-theme="fluent"] :is(.menu-pop, .modal, .tut-bubble, .banner) {
+  --g-tint: var(--g-std); --g-blur: 24px; --g-sat: 180%;
+  background: linear-gradient(180deg, var(--g-sheen), transparent 35%), var(--g-tint);
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+  backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+  border: 1px solid var(--g-stroke);
+  border-top-color: var(--g-edge-hi);
+  box-shadow: inset 0 1px 0 var(--g-edge-hi), inset 0 -1px 0 var(--g-inner), 0 8px 24px var(--g-drop);
+}
+/* dicht: Menüs, Dialoge, Tooltips, Hinweise über der Zeichnung */
+html[data-theme="fluent"] :is(.menu-pop, .modal, .tut-bubble, .banner) { --g-tint: var(--g-dense); --g-blur: 32px; }
+html[data-theme="fluent"] :is(.modal, .tut-bubble) { box-shadow: inset 0 1px 0 var(--g-edge-hi), inset 0 -1px 0 var(--g-inner), 0 12px 40px var(--g-drop); }
+
+/* --- Grundlayout -------------------------------------------------------------------- */
+html[data-theme="fluent"] body {
+  background: var(--backdrop); background-attachment: fixed; color: var(--text);
+  font: 13px/1.4 var(--font); display: flex; flex-direction: column; gap: 12px; padding: 12px;
+}
+html[data-theme="fluent"] b, html[data-theme="fluent"] strong, html[data-theme="fluent"] th { font-weight: 600; }
+html[data-theme="fluent"] a { color: var(--accent); }
+html[data-theme="fluent"] :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Leiste oben (Glas – Standard, Radius 14) */
+html[data-theme="fluent"] .toolbar {
+  height: 52px; flex: none; padding: 0 8px; gap: 2px; border-radius: var(--r-bar); position: relative; z-index: 10;
+}
+html[data-theme="fluent"] .toolbar .sep { height: 24px; background: var(--divider); margin: 0 6px; }
+html[data-theme="fluent"] .toolbar .doc-title { color: var(--text2); font-size: 12px; }
+html[data-theme="fluent"] .fi { display: block; width: 18px; height: 18px; flex: none; }
+html[data-theme="fluent"] .tb {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border: 1px solid transparent;
+  border-radius: var(--r-row); color: var(--text); position: relative; transition: background-color .1s, transform .1s;
+}
+html[data-theme="fluent"] .tb .fi { color: var(--text2); }
+html[data-theme="fluent"] .tb:hover:not(:disabled) { background: var(--subtle2); border-color: transparent; }
+html[data-theme="fluent"] .tb:active:not(:disabled) { transform: scale(.98); background: var(--subtle3); }
+html[data-theme="fluent"] .tb:disabled { color: var(--disabled); }
+html[data-theme="fluent"] .tb:disabled .fi { color: var(--disabled); }
+html[data-theme="fluent"] .tb.checked { background: var(--subtle2); border-color: transparent; }
+html[data-theme="fluent"] .tb.checked .fi { color: var(--accent); }
+html[data-theme="fluent"] .tb.checked::after {
+  content: ""; position: absolute; left: 50%; bottom: 2px; width: 16px; height: 3px; margin-left: -8px;
+  border-radius: 1.5px; background: var(--accent);
+}
+html[data-theme="fluent"] .tb.menu::after { content: ""; width: 6px; height: 6px; margin-left: 2px; margin-top: -3px;
+  border: solid var(--text2); border-width: 0 1.4px 1.4px 0; transform: rotate(45deg); }
+html[data-theme="fluent"] .toolbar .tb-check { height: 36px; padding: 0 10px; border-radius: var(--r-row); }
+html[data-theme="fluent"] .toolbar .tb-check:hover { background: var(--subtle2); }
+html[data-theme="fluent"] .toolbar .tb-check.disabled { color: var(--disabled); }
+
+/* Arbeitsbereich: drei Spalten aus Karten */
+html[data-theme="fluent"] .layout {
+  flex: 1; min-height: 0; height: auto; padding: 0; gap: 12px;
+  grid-template-columns: minmax(300px, 360px) minmax(320px, 1fr) minmax(330px, 380px);
+}
+html[data-theme="fluent"] .panel { gap: 12px; }
+html[data-theme="fluent"] .group {
+  background: var(--card); border: 1px solid var(--card-stroke); border-radius: var(--r-card);
+  padding: 14px; margin-top: 0; box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+}
+/* Abschnittsüberschriften = Captions (11, SemiBold, GROSSBUCHSTABEN, tertiär) */
+html[data-theme="fluent"] .group > .legend {
+  position: static; display: block; padding: 0; margin: 0 0 10px 2px; background: none;
+  color: var(--text3); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+}
+
+/* Statusleiste unten (Glas – Standard) */
+html[data-theme="fluent"] .statusbar {
+  height: 36px; flex: none; border-radius: var(--r-bar); padding: 0 14px; gap: 16px; font-size: 12px;
+}
+html[data-theme="fluent"] .statusbar .msg { color: var(--text); }
+html[data-theme="fluent"] .statusbar .stat { color: var(--text2); }
+
+/* --- Formulare & Schaltflächen --------------------------------------------------------- */
+html[data-theme="fluent"] .form { gap: 8px 12px; }
+html[data-theme="fluent"] .form > label, html[data-theme="fluent"] .form > .lbl { color: var(--text2); }
+html[data-theme="fluent"] :is(input[type=text], input[type=number], input[type=date], input[type=search], select) {
+  height: 32px; padding: 4px 10px; border-radius: var(--r-ctl); background: var(--input); color: var(--text);
+  border: 1px solid var(--ctl-stroke); border-bottom-color: var(--ctl-stroke-bottom);
+}
+html[data-theme="fluent"] :is(input, select):hover:not(:disabled):not(:focus) { background: var(--ctl-hover); }
+html[data-theme="fluent"] :is(input, select):focus {
+  outline: none; background: var(--input-focus); border-color: var(--ctl-stroke); box-shadow: inset 0 -2px 0 var(--accent);
+}
+html[data-theme="fluent"] select option { background: var(--base3); color: var(--text); }
+html[data-theme="fluent"] input::placeholder { color: var(--text3); }
+html[data-theme="fluent"] :is(input, select):disabled { color: var(--disabled); background: var(--subtle3); border-color: var(--ctl-stroke); }
+html[data-theme="fluent"] input.bad { background: var(--critical-bg); border-color: var(--critical); box-shadow: inset 0 -2px 0 var(--critical); }
+html[data-theme="fluent"] input.dup { background: var(--warning-bg); border-color: var(--warning); box-shadow: inset 0 -2px 0 var(--warning); }
+html[data-theme="fluent"] .unit::after { top: 8px; color: var(--text3); }
+html[data-theme="fluent"] .unit.prefix input { padding-left: 54px; }
+html[data-theme="fluent"] .unit.prefix::after { left: 10px; }
+
+html[data-theme="fluent"] .btn {
+  height: 32px; padding: 0 12px; border-radius: var(--r-ctl); color: var(--text); background: var(--ctl);
+  border: 1px solid var(--ctl-stroke); border-bottom-color: var(--ctl-stroke-bottom);
+  transition: background-color .1s, transform .1s;
+}
+html[data-theme="fluent"] .btn:hover:not(:disabled) { background: var(--ctl-hover); border-color: var(--ctl-stroke); border-bottom-color: var(--ctl-stroke-bottom); }
+html[data-theme="fluent"] .btn:active:not(:disabled) { background: var(--ctl-press); color: var(--text2); transform: scale(.98); }
+html[data-theme="fluent"] .btn:disabled { color: var(--disabled); background: var(--subtle3); border-color: var(--ctl-stroke); }
+html[data-theme="fluent"] :is(.btn.primary, .banner .btn.fill) {
+  background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 600; padding: 0 16px;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .18);
+}
+html[data-theme="fluent"] :is(.btn.primary, .banner .btn.fill):hover:not(:disabled) { background: var(--accent-hover); border-color: transparent; }
+html[data-theme="fluent"] .btn.primary:disabled { background: var(--subtle2); color: var(--disabled); box-shadow: none; }
+html[data-theme="fluent"] .btn.danger { color: var(--critical-text); }
+html[data-theme="fluent"] .btn.danger:hover:not(:disabled) { background: var(--critical-bg); }
+html[data-theme="fluent"] .btn.small { height: 28px; padding: 0 10px; }
+html[data-theme="fluent"] .presets { gap: 6px; }
+html[data-theme="fluent"] .presets .btn { height: 28px; min-width: 36px; padding: 0 8px; }
+html[data-theme="fluent"] .row { gap: 8px; }
+html[data-theme="fluent"] .check input { accent-color: var(--accent); width: 18px; height: 18px; }
+html[data-theme="fluent"] .hint { color: var(--text2); }
+html[data-theme="fluent"] .warn-text { color: var(--warning); }
+html[data-theme="fluent"] .bad-text { color: var(--critical-text); }
+
+/* --- Vorlagen (Liste & Baum) ---------------------------------------------------------- */
+html[data-theme="fluent"] #tpl-box { padding-bottom: 12px; }
+html[data-theme="fluent"] .tpl-tree {
+  background: transparent; border: none; border-top: 1px solid var(--divider); border-radius: 0; margin: 8px 0; padding: 4px 0;
+}
+html[data-theme="fluent"] .tpl-head {
+  background: var(--base3); color: var(--text3); border-bottom: 1px solid var(--divider); border-radius: var(--r-row);
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 6px 10px;
+}
+html[data-theme="fluent"] .tpl-group { height: 32px; padding: 0 6px; border-radius: var(--r-row); font-weight: 600; margin: 1px 0; }
+html[data-theme="fluent"] .tpl-group:hover { background: var(--subtle2); }
+html[data-theme="fluent"] .tpl-group .tw { color: var(--text3); transition: transform .15s ease-out; }
+html[data-theme="fluent"] .tpl {
+  height: 30px; padding: 0 10px 0 32px; border-radius: var(--r-row); margin: 1px 0; position: relative; font-size: 12.5px;
+}
+html[data-theme="fluent"] .tpl > span:last-child { color: var(--text3); text-align: right; font-size: 12px; }
+html[data-theme="fluent"] .tpl:hover { background: var(--subtle2); }
+html[data-theme="fluent"] :is(.tpl.sel, .tpl.sel.nonrack) { background: var(--accent-subtle); color: var(--text); }
+html[data-theme="fluent"] .tpl.nonrack { color: var(--warning-text); }
+html[data-theme="fluent"] .tpl.sel::before, html[data-theme="fluent"] table.devlist tr.sel td:first-child::before,
+html[data-theme="fluent"] .hist-item.sel::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 3px; height: 16px; margin-top: -8px;
+  border-radius: 1.5px; background: var(--accent);
+}
+html[data-theme="fluent"] .tpl .del { color: var(--text3); }
+
+/* --- Mitte: Zeichnung ---------------------------------------------------------------- */
+html[data-theme="fluent"] .center { gap: 12px; }
+html[data-theme="fluent"] .viewwrap {
+  background: var(--canvas); border: 1px solid var(--card-stroke); border-radius: var(--r-card);
+}
+html[data-theme="fluent"][data-scheme="dark"] .viewwrap { background: rgba(0, 0, 0, .18); }
+html[data-theme="fluent"] .viewwrap.readonly { outline: 1.5px solid var(--accent-strong); outline-offset: -1.5px; }
+html[data-theme="fluent"] .loading { color: var(--text2); }
+html[data-theme="fluent"] .zoombar { right: 12px; bottom: 12px; gap: 2px; padding: 4px; border-radius: var(--r-bar); }
+html[data-theme="fluent"] .zoombar .btn { opacity: 1; height: 32px; min-width: 32px; padding: 0 10px; background: transparent; border-color: transparent; }
+html[data-theme="fluent"] .zoombar .btn:hover:not(:disabled) { background: var(--subtle2); border-color: transparent; }
+html[data-theme="fluent"] .v3d-bar { left: 12px; top: 12px; padding: 4px; border-radius: var(--r-bar); gap: 2px; }
+html[data-theme="fluent"] .v3d-bar button { color: var(--text); height: 32px; padding: 0 10px; border-radius: var(--r-row); }
+html[data-theme="fluent"] .v3d-bar button:hover { background: var(--subtle2); }
+html[data-theme="fluent"] .v3d-bar button.toggle.on { color: var(--accent); background: var(--accent-subtle); }
+
+/* Hinweise über der Zeichnung (Glas – Dicht), Status über Symbol + schmalen Marker */
+html[data-theme="fluent"] .banners { top: 12px; right: 12px; gap: 8px; width: min(480px, calc(100% - 24px)); }
+html[data-theme="fluent"] .banners.in3d { top: 60px; }
+html[data-theme="fluent"] .banners .bn-head { border-radius: 12px; height: 26px; padding: 0 12px 0 8px; color: var(--text); font-size: 12px; }
+html[data-theme="fluent"] .banners .bn-head:hover { border-color: var(--g-edge-hi); }
+html[data-theme="fluent"] .banner {
+  border-radius: var(--r-menu); padding: 10px 12px 10px 14px; gap: 12px; font-size: 12.5px; color: var(--text);
+  box-shadow: inset 3px 0 0 var(--accent), inset 0 1px 0 var(--g-edge-hi), 0 8px 24px var(--g-drop);
+}
+html[data-theme="fluent"] :is(.banner .ic, .bn-head .ic) { color: var(--accent); }
+html[data-theme="fluent"] .banner.red, html[data-theme="fluent"] .banner.err {
+  box-shadow: inset 3px 0 0 var(--critical), inset 0 1px 0 var(--g-edge-hi), 0 8px 24px var(--g-drop);
+}
+html[data-theme="fluent"] :is(.banner.red .ic, .banner.err .ic, .bn-head.red .ic, .bn-head.err .ic) { color: var(--critical-text); }
+html[data-theme="fluent"] .banner.red .btn.fill { background: var(--critical); color: #fff; }
+
+/* --- Rechts: Geräteliste, Historie, Eigenschaften ----------------------------------- */
+html[data-theme="fluent"] .tabs { background: var(--card); border: 1px solid var(--card-stroke); border-radius: var(--r-card); }
+html[data-theme="fluent"] .tabbar { background: transparent; border-bottom: 1px solid var(--divider); padding: 4px 6px 0; gap: 2px; }
+html[data-theme="fluent"] .tabbar button {
+  color: var(--text2); padding: 10px 12px; border: none; position: relative; border-radius: var(--r-row) var(--r-row) 0 0;
+}
+html[data-theme="fluent"] .tabbar button:hover { color: var(--text); background: var(--subtle2); }
+html[data-theme="fluent"] .tabbar button.on { color: var(--text); font-weight: 600; }
+html[data-theme="fluent"] .tabbar button.on::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 16px; height: 3px; margin-left: -8px; border-radius: 1.5px; background: var(--accent);
+}
+html[data-theme="fluent"] .tabpage { padding: 8px; gap: 8px; }
+html[data-theme="fluent"] .list { background: transparent; border: none; }
+html[data-theme="fluent"] table.devlist { border-collapse: separate; border-spacing: 0 1px; }
+html[data-theme="fluent"] table.devlist th {
+  background: var(--base3); color: var(--text3); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+  padding: 6px 6px; border-bottom: 1px solid var(--divider);
+}
+html[data-theme="fluent"][data-scheme="dark"] :is(table.devlist th, .tpl-head) { background: #2b2b2b; }
+html[data-theme="fluent"] table.devlist td { height: 32px; padding: 0 6px; position: relative; }
+html[data-theme="fluent"] table.devlist td:first-child { border-radius: var(--r-row) 0 0 var(--r-row); padding-left: 10px; }
+html[data-theme="fluent"] table.devlist td:last-child { border-radius: 0 var(--r-row) var(--r-row) 0; }
+html[data-theme="fluent"] table.devlist tr:hover td { background: var(--subtle2); }
+html[data-theme="fluent"] table.devlist tr.sel td { background: var(--accent-subtle); color: var(--text); }
+html[data-theme="fluent"] table.devlist tr.muted td, html[data-theme="fluent"] table.devlist tr.sel.muted td { color: var(--text3); }
+html[data-theme="fluent"] table.devlist td.c, html[data-theme="fluent"] table.devlist tr.sel td.c { color: var(--critical-text); }
+html[data-theme="fluent"] table.devlist td.ipbad { color: var(--critical-text); }
+html[data-theme="fluent"] table.devlist .sw { border-radius: 2px; }
+html[data-theme="fluent"] .hist-item { border-bottom: none; border-radius: var(--r-row); padding: 7px 10px; margin: 1px 0; position: relative; }
+html[data-theme="fluent"] .hist-item:hover { background: var(--subtle2); }
+html[data-theme="fluent"] .hist-item.sel { background: var(--accent-subtle); color: var(--text); }
+html[data-theme="fluent"] .hist-item .sub, html[data-theme="fluent"] .hist-item.sel .sub { color: var(--text2); font-size: 11.5px; }
+html[data-theme="fluent"] .hist-item.cur { font-weight: 600; }
+html[data-theme="fluent"] .props-scroll { padding: 2px 6px 2px 0; }
+html[data-theme="fluent"] .props.disabled .props-scroll { opacity: .45; }
+html[data-theme="fluent"] .props .actions, html[data-theme="fluent"] .ipbox { gap: 8px; }
+html[data-theme="fluent"] #p-model, html[data-theme="fluent"] #p-mount { color: var(--text); }
+html[data-theme="fluent"] #p-depth-info { color: var(--text3); }
+
+/* --- Menüs, Dialoge, Toast, Tutorial (Glas – Dicht) ------------------------------------ */
+@keyframes rp-glass-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes rp-fade-in { from { opacity: 0; } to { opacity: 1; } }
+html[data-theme="fluent"] .menu-pop {
+  border-radius: var(--r-menu); padding: 6px; min-width: 240px; color: var(--text);
+  animation: rp-glass-in .2s cubic-bezier(.33, 1, .68, 1); transform-origin: top left; margin-top: 4px;
+}
+html[data-theme="fluent"] .menu-pop button { height: 32px; padding: 0 10px; border-radius: var(--r-row); align-items: center; color: var(--text); }
+html[data-theme="fluent"] .menu-pop button:hover:not(:disabled) { background: var(--subtle2); color: var(--text); }
+html[data-theme="fluent"] .menu-pop button:hover .key, html[data-theme="fluent"] .menu-pop .key { color: var(--text2); }
+html[data-theme="fluent"] .menu-pop button:disabled { color: var(--disabled); }
+html[data-theme="fluent"] .menu-pop .check::before { content: ""; display: inline-block; width: 4px; height: 9px; margin: 0 12px -1px 3px;
+  border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); }
+html[data-theme="fluent"] .menu-pop .nocheck::before { content: ""; display: inline-block; width: 4px; margin: 0 12px 0 3px; }
+html[data-theme="fluent"] .menu-pop hr { border-top-color: var(--divider); margin: 4px 6px; }
+html[data-theme="fluent"] .menu-pop .cap { color: var(--text2); font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .04em; padding: 6px 10px 4px; }
+
+html[data-theme="fluent"] .modal-back { background: var(--dim); animation: rp-fade-in .2s ease-out; }
+html[data-theme="fluent"] .modal {
+  border-radius: var(--r-dialog); color: var(--text); min-width: min(560px, 100%); max-width: min(680px, 100%);
+  animation: rp-glass-in .2s cubic-bezier(.33, 1, .68, 1); overflow: hidden;
+}
+html[data-theme="fluent"] .modal.wide { max-width: min(980px, 100%); }
+html[data-theme="fluent"] .modal h2 { font: 600 22px/1.3 var(--font-display); padding: 24px 28px 8px; }
+html[data-theme="fluent"] .modal .body { padding: 4px 28px 16px; }
+html[data-theme="fluent"] .modal .body h3 { font-weight: 600; }
+html[data-theme="fluent"] .modal .buttons {
+  padding: 16px 28px 20px; gap: 8px; background: var(--subtle3); border-top: 1px solid var(--divider);
+}
+html[data-theme="fluent"] .modal .buttons .btn { min-width: 96px; }
+html[data-theme="fluent"] table.racks th { color: var(--text3); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; border-bottom-color: var(--divider); padding: 6px 8px; }
+html[data-theme="fluent"] table.racks td { border-bottom-color: var(--divider); padding: 7px 8px; }
+html[data-theme="fluent"] table.racks td.name { font-weight: 600; }
+html[data-theme="fluent"] table.racks tr:hover td { background: var(--subtle2); }
+html[data-theme="fluent"] table.racks tr.cur td.name::after { color: var(--text3); }
+html[data-theme="fluent"] .empty { color: var(--text2); }
+html[data-theme="fluent"] .toast {
+  top: 76px; bottom: auto; border-radius: 999px; padding: 8px 14px; font-size: 12.5px; color: var(--text);
+  animation: rp-glass-in .2s cubic-bezier(.33, 1, .68, 1);
+}
+html[data-theme="fluent"] .tut-hole { border: 2px solid var(--accent); border-radius: var(--r-card); box-shadow: 0 0 0 9999px var(--dim); }
+html[data-theme="fluent"] .tut-bubble { border-radius: var(--r-dialog); color: var(--text); padding: 18px 20px 14px; border-top-color: var(--g-edge-hi); }
+html[data-theme="fluent"] .tut-bubble h3 { color: var(--text); font: 600 17px/1.3 var(--font-display); margin-bottom: 8px; }
+html[data-theme="fluent"] .tut-bubble .nav .count { color: var(--text3); }
+
+/* --- Fallbacks (DESIGN.md 4.6, 13) --------------------------------------------------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme="fluent"] :is(.toolbar, .statusbar, .zoombar, .v3d-bar, .toast, .banners .bn-head, .menu-pop, .modal, .tut-bubble, .banner) {
+    --g-tint: var(--g-dense);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme="fluent"] :is(.toolbar, .statusbar, .zoombar, .v3d-bar, .banners .bn-head, .menu-pop, .modal, .banner) {
+    -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--base);
+  }
+  html[data-theme="fluent"] :is(.toast, .tut-bubble) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--base3); }
+}
+@media (prefers-contrast: more) {
+  html[data-theme="fluent"] :is(.toolbar, .statusbar, .zoombar, .v3d-bar, .toast, .banners .bn-head, .menu-pop, .modal, .tut-bubble, .banner) {
+    -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--base); border: 1px solid var(--ctl-strong); box-shadow: none;
+  }
+  html[data-theme="fluent"] :is(.group, .tabs, .viewwrap) { border-color: var(--ctl-strong); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="fluent"] * { animation: none !important; transition: none !important; }
+}
+
+/* --- Schmale Fenster ------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  html[data-theme="fluent"] body { overflow: auto; display: block; }
+  html[data-theme="fluent"] .layout { margin: 12px 0; }
+  html[data-theme="fluent"] .toolbar { overflow-x: auto; }
+}
+
+/* Feinschliff */
+html[data-theme="fluent"] .form > label.check { white-space: normal; }
+html[data-theme="fluent"] .tpl-tree { padding: 0 0 4px; }
+html[data-theme="fluent"] .tpl-head { border-radius: 0 0 var(--r-row) var(--r-row); margin-bottom: 2px; }
+html[data-theme="fluent"] .tb { padding: 0 9px; }
